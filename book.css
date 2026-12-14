@@ -1,0 +1,130 @@
+@font-face {
+  font-family: Song;
+  src: url(assets/song.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Brush;
+  src: url(assets/brush.woff2);
+  font-display: swap;
+}
+:root {
+  --paper: #fbf9f3;
+  --ink: #28241e;
+  --muted: #695f54;
+  --red: #983925;
+  --hair: #dcd6ca;
+  --shade: #f3eee4;
+  --display: Song, "Songti SC", SimSun, serif;
+}
+article, section {
+  scroll-margin-top: 100px;
+}
+:root.night {
+  color-scheme: dark;
+  --paper: #201f1c;
+  --ink: #ece6db;
+  --muted: #c3b6a6;
+  --red: #ee9980;
+  --hair: #504b43;
+  --shade: #312e28;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui,sans-serif }
+.wrap { width: min(86%,1140px); margin: auto }
+a { text-decoration: none; color: inherit }
+button, summary { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: 0 }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px }
+svg { width: 1.25em; height: 1.25em; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.7; fill: none }
+.icons { display: none }
+header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--hair) }
+.bar, .bar > a, summary, button, .tools, .tools span, .start, aside h2 { display: flex; align-items: center; gap: 9px }
+.bar { height: 70px; gap: 30px; font-size: 15px }
+.bar a:hover, summary:hover, button:hover, aside a:hover { color: var(--red) }
+.brand { margin-right: auto; font: 25px Brush,var(--display); letter-spacing: .05em }
+.brand span { background: #9d3623; color: #fff7e6; border-radius: 5px 3px 6px 3px; padding: 3px; border: 1px solid #9d3623; box-shadow: inset 0 0 0 1px #f4d8be; transform: rotate(-3deg) }
+#theme { border-left: 1px solid var(--hair); padding: 3px 0 3px 24px; font-size: 17px }
+details { position: relative }
+summary { list-style: none }
+summary::-webkit-details-marker { display: none }
+details nav { background: var(--paper); position: absolute; top: 42px; right: -12px; width: 252px; padding: 12px; border: 1px solid var(--hair); border-radius: 6px; box-shadow: 0 12px 32px #2f190f1a }
+nav a { display: block; padding: 10px 14px }
+details a:first-child { font-weight: bold; border-bottom: 1px solid var(--hair) }
+nav a[aria-current] { color: var(--red); font-weight: 600 }
+
+.hero { position: relative; isolation: isolate; background: #f2e8d3; border-bottom: 1px solid var(--hair); color: #2c2117 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(assets/qingming.webp) right 18% / max(950px,90%) auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent 8%, #0002 36%, black 65%);
+  filter: saturate(.74);
+}
+.hero .wrap { padding-block: clamp(56px,5vw,80px) }
+h1 { display: flex; align-items: center; gap: .22em; margin: 0 0 20px -.04em; font: clamp(50px,5.65vw,84px)/1.2 Brush,var(--display) }
+h1 small { writing-mode: vertical-rl; font-size: .26em; padding: .25em .08em; color: #9f301e; border: 2px solid; border-radius: 4px }
+.hero p { font: 600 clamp(17px,1.4vw,21px)/1.9 var(--display); letter-spacing: .06em; margin: 0 0 28px }
+.start { width: fit-content; padding: 11px 25px; gap: 11px; color: white; background: #963622; border-radius: 5px; letter-spacing: .08em }
+.start:hover { background: #772519 }
+.night .hero { background: #282520; color: var(--ink) }
+.night .hero::before { opacity: .4 }
+.night h1 small { color: var(--red) }
+
+.reader { display: grid; grid-template-columns: 24% minmax(0,760px); gap: 6%; padding-block: 56px; align-items: start }
+aside { position: sticky; top: 110px; font-size: 15px; color: var(--muted) }
+aside h2 { margin: 0 0 18px; font: bold 19px var(--display); color: var(--ink) }
+aside h2 svg { color: var(--red); width: 20px }
+aside nav { border-left: 1px solid var(--hair); margin-left: 9px }
+aside a { position: relative; padding: 9px 0 9px 21px }
+aside a[aria-current]::before { position: absolute; content: ""; width: 9px; height: 9px; background: var(--red); left: -5px; top: calc(50% - 4px); transform: rotate(45deg) }
+article { font: var(--size,19px)/2 var(--display) }
+.tools { font: 14px system-ui,sans-serif; color: var(--muted); gap: 16px }
+.tools strong { font: bold 17px var(--display); color: var(--red); letter-spacing: .12em }
+.tools span { margin-right: auto; border-left: 1px solid var(--hair); padding-left: 16px; gap: 6px }
+.tools button { font: 18px Georgia,serif; height: 30px; min-width: 26px; justify-content: center }
+.tools button:disabled { opacity: .4; cursor: default }
+article h2 { margin: 10px 0 28px; font-size: 2em; line-height: 1.45; padding-bottom: 22px; border-bottom: 1px solid var(--hair) }
+article p { margin: 0 0 1em; text-align: justify }
+article h3 { font-size: 1.5em; margin: 2em 0 .7em; line-height: 1.6 }
+article h4 { font-size: 1.1em; margin: 1.6em 0 .55em; color: var(--red) }
+article a, footer a { color: var(--red); text-decoration: underline; text-underline-offset: .22em }
+section a { font-size: .85em }
+blockquote { background: var(--shade); border-left: 3px solid var(--red); margin: 1.6em 0; padding: .85em 1.1em }
+blockquote p { margin: 0 }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .9em }
+td,th { padding: .4em .6em; text-align: left; border-bottom: 1px solid var(--hair) }
+td:last-child, th:last-child { text-align: right; white-space: nowrap }
+th { background: var(--shade) }
+.back { font-size: .85em }
+footer { border-top: 1px solid var(--hair); font: 14px/1.7 system-ui,sans-serif; color: var(--muted); padding-block: 26px }
+footer p { margin: 0 }
+@media (max-width: 960px) {
+  .reader { display: block; max-width: 720px }
+  aside { display: none }
+  .hero::before { background-size: 110% auto; mask-image: linear-gradient(90deg, transparent, #0002 37%,black 80%) }
+}
+@media (max-width: 680px) {
+  .wrap { width: 89% }
+  .bar { gap: 16px; height: 60px; font-size: 14px }
+  .brand { font-size: 19px; gap: 6px }
+  .bar a[download] span { display: none }
+  #theme { border: 0; padding: 0 }
+  details nav { right: -68px }
+  .hero .wrap { padding-block: 34px 154px }
+  h1 { font-size: min(12vw,58px); margin-bottom: 12px }
+  .hero p { font-size: 16px; margin-bottom: 19px; line-height: 1.8; letter-spacing: 0 }
+  .hero::before { background-position: 73% bottom; background-size: max(100%,580px) auto; mask-image: linear-gradient(transparent 34%,black 78%) }
+  .start { padding: 9px 18px; font-size: 15px }
+  .reader { padding-block: 30px }
+  .tools { gap: 10px }
+  article { font-size: var(--size,17px); line-height: 1.9 }
+  article h2 { font-size: 1.72em; padding-bottom: 13px; margin-bottom: 18px }
+  article h3 { font-size: 1.28em }
+}
+@media (max-width: 365px) {
+  .bar { gap: 12px }
+  .brand { font-size: 17px }
+  summary svg { display: none }
+}
