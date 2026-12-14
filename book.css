@@ -17,7 +17,7 @@
   --shade: #f3eee4;
   --display: Song, "Songti SC", SimSun, serif;
 }
-article, section {
+section, article p[id] {
   scroll-margin-top: 100px;
 }
 :root.night {
@@ -47,9 +47,9 @@ header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-
 details { position: relative }
 summary { list-style: none }
 summary::-webkit-details-marker { display: none }
-details nav { background: var(--paper); position: absolute; top: 42px; right: -12px; width: 252px; padding: 12px; border: 1px solid var(--hair); border-radius: 6px; box-shadow: 0 12px 32px #2f190f1a }
+details nav { background: var(--paper); position: absolute; top: 42px; right: -12px; width: min(305px,92vw); max-height: calc(100dvh - 90px); overflow: auto; padding: 10px; border: 1px solid var(--hair); border-radius: 6px; box-shadow: 0 12px 32px #2f190f1a }
 nav a { display: block; padding: 10px 14px }
-details a:first-child { font-weight: bold; border-bottom: 1px solid var(--hair) }
+nav a span { font-size: .9em; margin-right: .8em }
 nav a[aria-current] { color: var(--red); font-weight: 600 }
 
 .hero { position: relative; isolation: isolate; background: #f2e8d3; border-bottom: 1px solid var(--hair); color: #2c2117 }
@@ -72,8 +72,8 @@ h1 small { writing-mode: vertical-rl; font-size: .26em; padding: .25em .08em; co
 .night .hero::before { opacity: .4 }
 .night h1 small { color: var(--red) }
 
-.reader { display: grid; grid-template-columns: 24% minmax(0,760px); gap: 6%; padding-block: 56px; align-items: start }
-aside { position: sticky; top: 110px; font-size: 15px; color: var(--muted) }
+.reader { display: grid; grid-template-columns: minmax(244px,24%) minmax(0,760px); gap: 6%; padding-block: 56px; align-items: start }
+aside { position: sticky; top: 110px; max-height: calc(100dvh - 120px); overflow: auto; font-size: 15px; color: var(--muted) }
 aside h2 { margin: 0 0 18px; font: bold 19px var(--display); color: var(--ink) }
 aside h2 svg { color: var(--red); width: 20px }
 aside nav { border-left: 1px solid var(--hair); margin-left: 9px }
@@ -85,17 +85,21 @@ article { font: var(--size,19px)/2 var(--display) }
 .tools span { margin-right: auto; border-left: 1px solid var(--hair); padding-left: 16px; gap: 6px }
 .tools button { font: 18px Georgia,serif; height: 30px; min-width: 26px; justify-content: center }
 .tools button:disabled { opacity: .4; cursor: default }
-article h2 { margin: 10px 0 28px; font-size: 2em; line-height: 1.45; padding-bottom: 22px; border-bottom: 1px solid var(--hair) }
+article h2 { margin: 10px 0 28px; font-size: 1.7em; line-height: 1.45; padding-bottom: 22px; border-bottom: 1px solid var(--hair) }
 article p { margin: 0 0 1em; text-align: justify }
-article h3 { font-size: 1.5em; margin: 2em 0 .7em; line-height: 1.6 }
-article h4 { font-size: 1.1em; margin: 1.6em 0 .55em; color: var(--red) }
+article h3 { font-size: 1.28em; margin: 1.45em 0 .65em; line-height: 1.6 }
+article h2 small { display: block; font-size: .55em; color: var(--red); margin-bottom: 6px; letter-spacing: .1em }
+section + section { margin-top: 3em }
+article :is(ol,ul) { padding-left: 1.5em }
+article li { margin-bottom: .8em }
+article li::marker { color: var(--red); font-weight: bold }
 article a, footer a { color: var(--red); text-decoration: underline; text-underline-offset: .22em }
 section a { font-size: .85em }
 blockquote { background: var(--shade); border-left: 3px solid var(--red); margin: 1.6em 0; padding: .85em 1.1em }
 blockquote p { margin: 0 }
 table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .9em }
 td,th { padding: .4em .6em; text-align: left; border-bottom: 1px solid var(--hair) }
-td:last-child, th:last-child { text-align: right; white-space: nowrap }
+td[align=right], th[align=right] { text-align: right; white-space: nowrap }
 th { background: var(--shade) }
 .back { font-size: .85em }
 footer { border-top: 1px solid var(--hair); font: 14px/1.7 system-ui,sans-serif; color: var(--muted); padding-block: 26px }
@@ -111,7 +115,8 @@ footer p { margin: 0 }
   .brand { font-size: 19px; gap: 6px }
   .bar a[download] span { display: none }
   #theme { border: 0; padding: 0 }
-  details nav { right: -68px }
+  details nav { right: -68px; font-size: 14px }
+  th, td { padding: .4em; font-size: .92em }
   .hero .wrap { padding-block: 34px 154px }
   h1 { font-size: min(12vw,58px); margin-bottom: 12px }
   .hero p { font-size: 16px; margin-bottom: 19px; line-height: 1.8; letter-spacing: 0 }
@@ -120,11 +125,18 @@ footer p { margin: 0 }
   .reader { padding-block: 30px }
   .tools { gap: 10px }
   article { font-size: var(--size,17px); line-height: 1.9 }
-  article h2 { font-size: 1.72em; padding-bottom: 13px; margin-bottom: 18px }
+  article h2 { font-size: 1.45em; padding-bottom: 13px; margin-bottom: 18px }
   article h3 { font-size: 1.28em }
 }
 @media (max-width: 365px) {
   .bar { gap: 12px }
   .brand { font-size: 17px }
   summary svg { display: none }
+}
+.actions { display: flex; align-items: center; gap: 14px }
+.atlas { font-weight: 600; padding: 10px 15px; background: var(--paper); color: var(--red); border: 1px solid; border-radius: 5px }
+.atlas:hover { background: var(--shade) }
+@media (max-width: 680px) {
+  .actions { gap: 9px }
+  .atlas { padding: 8px 12px; font-size: 15px }
 }

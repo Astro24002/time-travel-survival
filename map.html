@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>两宋时局图与燕云十六州 · 穿越生存指南</title>
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="map.css">
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar wrap">
+      <a href="./index.html" class="brand"><span>宋</span>穿越生存指南</a>
+      <a href="./index.html#chapter">返回手册</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>两宋时局图</h1>
+    <nav class="years" aria-label="选择年份">
+      <a href="#1121">1121</a><a href="#1123">1123</a><a href="#1126">1126</a><a href="#1161">1161</a>
+    </nav>
+    <div class="spread">
+      <div>
+        <div class="terrain central" aria-label="各地所属政权">
+          <span class="sea">黄 海</span>
+          <span class="mountains">太行山</span>
+          <div id="cities"></div>
+        </div>
+        <div id="legend"></div>
+      </div>
+      <div class="notes" aria-live="polite">
+        <b id="reign"></b>
+        <h2 id="event"></h2>
+        <p id="situation"></p>
+        <h3>你能做什么？</h3>
+        <p id="choice"></p>
+        <a class="start" href="#yanyun">细看燕云十六州 ↓</a>
+      </div>
+    </div>
+    <p class="note">上北下南。以今天的地形、海岸和城市位置作参照，颜色只标所选时点的城址归属。各地沿用熟悉的地名，历史疆界从略。</p>
+    <noscript>请启用 JavaScript 查看各年城址及十六州标记。</noscript>
+    <section id="yanyun">
+      <h2>燕云十六州，宋人收回了多少？</h2>
+      <p>把宣和五年的交接名单，与后晋割出的十六州对一遍。点州名可查今天的位置。</p>
+      <div class="spread">
+        <div>
+          <div class="terrain north" id="prefectures" aria-label="燕云十六州位置"></div>
+          <div id="lookup" aria-live="polite"></div>
+        </div>
+        <div class="notes">
+          <h3 class="song">五处出现在 1123 年交接名单上</h3>
+          <p>《宋史》记的是燕京和涿、易、檀、顺、景、蓟六州。燕京对应幽州，易、景两州在十六州之外。两表相交，剩幽、涿、檀、顺、蓟五处。</p>
+          <h3 class="zhou">两处已由后周收回</h3>
+          <p>959 年，后周世宗收回瀛、莫二州。北宋建国时已接手这两处。</p>
+          <h3 class="other">山后九州另算</h3>
+          <p>从云州向东数，还有应、寰、朔、蔚、新、妫、儒、武。那次交接没有包括这九州。地图按名单分组，各州实际易手的时间还要另查。</p>
+        </div>
+      </div>
+      <div class="question">
+        <h3>假如你在 1123 年，想让燕云百姓留下来</h3>
+        <p>假设你受托登记返乡的工匠。先问每户回来几口人、家里还有几架能用的织机、存粮能吃几天。有人缺粮，有人只缺一根车轴。你能做的第一件事，是让修车的木匠找到停工的织户，让两家都赚到下个月的口粮。</p>
+        <a href="./index.html#mechanics">读第六章 · 用机械知识挣第一笔钱 →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>史料与地理参考　<a href="https://zh.wikisource.org/zh-hans/宋史/卷022">《宋史》卷二十二</a> · <a href="https://zh.wikisource.org/zh-hans/宋史/卷029">卷二十九</a> · <a href="https://zh.wikisource.org/zh-hans/金史/卷2">《金史》卷二</a> · <a href="https://zh.wikisource.org/zh-hans/金史/卷3">卷三</a> · <a href="https://www.dpm.org.cn/Uploads/File/2023/07/19/u64b7500e18409.pdf">《考古学视野下的燕云十六州》</a></p>
+    <p>地形与海岸数据　<a href="https://www.naturalearthdata.com/">Natural Earth</a>　·　穿越情境为虚构</p>
+  </footer>
+</body>
+</html>
